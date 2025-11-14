@@ -1,0 +1,19 @@
+@layer tailwind-theme, tailwind-base, primereact, tailwind-utilities;
+
+@import 'tailwindcss/preflight.css' layer(tailwind-base);
+@import 'tailwindcss/theme.css' layer(tailwind-theme);
+@import 'tailwindcss/utilities.css' layer(tailwind-utilities);
+
+@import 'primeicons/primeicons.css';
+
+@custom-variant dark (&:is(.dark *));
+@plugin "tailwindcss-animate";
+
+@layer {
+  .p-datatable .p-datatable-frozen-tbody > tr {
+    @apply font-bold bg-blue-50 dark:bg-gray-950;
+  }
+  .p-menuitem-link.is-active {
+    @apply bg-gray-200 dark:bg-gray-600;
+  }
+}
