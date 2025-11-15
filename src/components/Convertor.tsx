@@ -22,12 +22,13 @@ export default function Convertor({ setLockedDevise }: ConvertorProps) {
 
   const [userNumber, setUserNumber] = useState<number | null>(null)
 
-  const deviseOptions: DeviseOption[] = data.rates.map(d => ({
-    name: `${d.code} - ${capitalizeText(d.currency)}`,
-    code: d.code,
-    rate: d.rate,
-    amount: d.amount
-  }))
+  const deviseOptions: DeviseOption[] =
+    data?.rates.map(d => ({
+      name: `${d.code} - ${capitalizeText(d.currency)}`,
+      code: d.code,
+      rate: d.rate,
+      amount: d.amount
+    })) ?? []
 
   const [selectedDeviseOption, setSelectedDeviseOption] = useState<DeviseOption | undefined>(
     deviseOptions.find(deviceOption => deviceOption.code === 'EUR')
@@ -45,7 +46,7 @@ export default function Convertor({ setLockedDevise }: ConvertorProps) {
 
   const onChange = (e: DropdownChangeEvent) => {
     const selectedDevise = e.value as DeviseOption
-    const lockedRate = data.rates.filter(rate => rate.code === selectedDevise.code)
+    const lockedRate = data?.rates.filter(rate => rate.code === selectedDevise.code) ?? []
 
     setSelectedDeviseOption(selectedDevise)
     setLockedDevise(lockedRate)

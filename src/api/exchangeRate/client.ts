@@ -1,12 +1,12 @@
-import { useSuspenseQuery, type UseSuspenseQueryResult } from '@tanstack/react-query'
+import { useQuery, type UseQueryResult } from '@tanstack/react-query'
+import type { ExchangeRateData } from 'models/ExchangeRate'
 
-import type { ExchangeRateData } from '../../models/ExchangeRate'
 import { toExchangeRate } from './mappings'
 
 const baseUrl = '/api/cnb'
 
-export function useExchangeRateQuery(): UseSuspenseQueryResult<ExchangeRateData, Error> {
-  return useSuspenseQuery({
+export function useExchangeRateQuery(): UseQueryResult<ExchangeRateData, Error> {
+  return useQuery({
     queryKey: ['exchange-rate'],
     queryFn: async (): Promise<string> => {
       const response = await fetch(`${baseUrl}/daily.txt`)

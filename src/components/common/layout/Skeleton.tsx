@@ -37,3 +37,11 @@ export function ExchangeRateSkeleton() {
     </div>
   )
 }
+
+export function ChipSkeleton() {
+  return (
+    <div className='p-chip'>
+      <Skeleton className='p-chip-text' width='8rem' />
+    </div>
+  )
+}

@@ -1,4 +1,4 @@
-import type { ExchangeRate, ExchangeRateData } from '../../models/ExchangeRate'
+import type { ExchangeRate, ExchangeRateData } from 'models/ExchangeRate'
 
 export function toExchangeRate(text: string): ExchangeRateData {
   const lines = text

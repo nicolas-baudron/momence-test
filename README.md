@@ -103,7 +103,7 @@ src/
 │   ├── RatesTable.tsx    # Exchange rates table component
 │   ├── RatesTable.test.tsx
 │   ├── Page.tsx          # Page layout wrapper
-│   └── theme-provider.tsx # Theme context provider
+│   └── ThemeProvider.tsx # Theme context provider
 ├── const/
 │   └── router.ts         # Route constants
 ├── models/                # TypeScript type definitions

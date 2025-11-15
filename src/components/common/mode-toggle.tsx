@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { type Theme, useTheme } from 'components/theme-provider'
+import { type Theme, useTheme } from 'components/ThemeProvider'
 import { Dropdown } from 'primereact/dropdown'
 
 interface ThemeItem {

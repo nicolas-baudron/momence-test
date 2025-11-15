@@ -2,7 +2,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router'
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { AppRoutes } from 'AppRoutes'
-import { ThemeProvider } from 'components/theme-provider'
+import { ThemeProvider } from 'components/ThemeProvider'
 
 const queryClient = new QueryClient()
 

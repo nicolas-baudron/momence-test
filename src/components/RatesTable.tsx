@@ -14,7 +14,7 @@ interface RatesTableProps {
 }
 
 export default function RatesTable({ lockedDevise }: RatesTableProps) {
-  const { data, isLoading } = useExchangeRateQuery()
+  const { data } = useExchangeRateQuery()
 
   const [globalFilterValue, setGlobalFilterValue] = useState<string>('')
 
@@ -54,7 +54,6 @@ export default function RatesTable({ lockedDevise }: RatesTableProps) {
         frozenValue={lockedDevise}
         globalFilterFields={['country', 'currency', 'code']}
         header={<TableHeader globalFilterValue={globalFilterValue} onGlobalFilterChange={onGlobalFilterChange} />}
-        loading={isLoading}
         paginator
         paginatorTemplate={template}
         removableSort
@@ -62,7 +61,7 @@ export default function RatesTable({ lockedDevise }: RatesTableProps) {
         scrollable
         scrollHeight='400px'
         tableStyle={{ minWidth: '600px', width: '100%' }}
-        value={data.rates}
+        value={data?.rates}
       >
         <Column field='country' header='Country' sortable style={{ minWidth: '120px' }} />
         <Column field='currency' header='Currency' sortable style={{ minWidth: '150px' }} />

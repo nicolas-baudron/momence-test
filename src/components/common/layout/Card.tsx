@@ -24,10 +24,12 @@ export default function Card({ children, className }: CardProps) {
 interface CardHeadlineProps {
   headline?: string
   chip?: string
+  chipSkeletonModel?: ReactNode
+  isLoading?: boolean
   className?: string
 }
 
-export function CardHeader({ headline, chip, className }: CardHeadlineProps) {
+export function CardHeader({ headline, chip, chipSkeletonModel, isLoading, className }: CardHeadlineProps) {
   return (
     <div
       className={classNames(
@@ -36,7 +38,8 @@ export function CardHeader({ headline, chip, className }: CardHeadlineProps) {
       )}
     >
       <h3 className='text-xl text-left sm:text-2xl lg:text-3xl'>{headline}</h3>
-      {chip && <Chip className='text-xs sm:text-sm lg:text-base' label={chip} />}
+
+      {isLoading ? chipSkeletonModel : chip && <Chip className='text-xs sm:text-sm lg:text-base' label={chip} />}
     </div>
   )
 }
