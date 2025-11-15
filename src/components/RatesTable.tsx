@@ -1,4 +1,4 @@
-import { type ChangeEvent, type ChangeEventHandler, useState } from 'react'
+import { type ChangeEvent, useState } from 'react'
 
 import { useExchangeRateQuery } from 'api/exchangeRate/client'
 import type { ExchangeRate } from 'models/ExchangeRate'
@@ -66,7 +66,13 @@ export default function RatesTable({ lockedDevise }: RatesTableProps) {
         <Column field='country' header='Country' sortable style={{ minWidth: '120px' }} />
         <Column field='currency' header='Currency' sortable style={{ minWidth: '150px' }} />
         <Column field='code' header='Code' sortable style={{ minWidth: '80px' }} />
-        <Column field='rate' header='Rate (CZK)' sortable style={{ minWidth: '120px' }} />
+        <Column
+          body={(data: ExchangeRate) => Number(data.rate.toFixed(4))}
+          field='rate'
+          header='Rate (CZK)'
+          sortable
+          style={{ minWidth: '120px' }}
+        />
       </DataTable>
     </div>
   )
@@ -74,7 +80,7 @@ export default function RatesTable({ lockedDevise }: RatesTableProps) {
 
 interface TableHeaderProps {
   globalFilterValue: string
-  onGlobalFilterChange: ChangeEventHandler<HTMLInputElement>
+  onGlobalFilterChange: (e: ChangeEvent<HTMLInputElement>) => void
 }
 
 function TableHeader({ globalFilterValue, onGlobalFilterChange }: TableHeaderProps) {

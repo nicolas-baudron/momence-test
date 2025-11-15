@@ -17,13 +17,13 @@ Brazil|real|1|BRL|4.567`
       country: 'Australia',
       currency: 'dollar',
       code: 'AUD',
-      rate: 15.23
+      rate: 15.234
     })
     expect(result.rates[1]).toEqual({
       country: 'Brazil',
       currency: 'real',
       code: 'BRL',
-      rate: 4.57
+      rate: 4.567
     })
   })
 
@@ -50,7 +50,7 @@ Japan|yen|100|JPY|15.234`
 
     const result = toExchangeRate(text)
 
-    expect(result.rates[0].rate).toBe(0.15)
+    expect(result.rates[0].rate).toBe(0.15234)
   })
 
   it('should handle whitespace in input', () => {
@@ -65,7 +65,7 @@ Country|Currency|Amount|Code|Rate
       country: 'Australia',
       currency: 'dollar',
       code: 'AUD',
-      rate: 15.23
+      rate: 15.234
     })
   })
 

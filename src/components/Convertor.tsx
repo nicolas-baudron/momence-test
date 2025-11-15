@@ -33,19 +33,25 @@ export default function Convertor({ setLockedDevise }: ConvertorProps) {
     return options.sort((a, b) => a.name.localeCompare(b.name))
   }, [data])
 
-  const [selectedDeviseOption, setSelectedDeviseOption] = useState<DeviseOption | undefined>(
-    deviseOptions.find(deviceOption => deviceOption.code === 'EUR')
-  )
+  const defaultDeviseOption = useMemo(() => {
+    return deviseOptions.find(deviseOption => deviseOption.code === 'EUR')
+  }, [deviseOptions])
+
+  const [selectedDeviseOption, setSelectedDeviseOption] = useState<DeviseOption | undefined>(undefined)
+
+  const effectiveSelectedOption = useMemo(() => {
+    return selectedDeviseOption ?? defaultDeviseOption
+  }, [selectedDeviseOption, defaultDeviseOption])
 
   const calculatedConversion = useMemo(() => {
-    const enFormatter = new Intl.NumberFormat('cs-CZ', { style: 'currency', currency: selectedDeviseOption?.code })
+    const czFormatter = new Intl.NumberFormat('cs-CZ', { style: 'currency', currency: effectiveSelectedOption?.code })
 
-    if (!userNumber || !selectedDeviseOption) return enFormatter.format(0)
+    if (!userNumber || !effectiveSelectedOption) return czFormatter.format(0)
 
-    const conversion = userNumber / selectedDeviseOption.rate
+    const conversion = userNumber / effectiveSelectedOption.rate
 
-    return enFormatter.format(conversion)
-  }, [userNumber, selectedDeviseOption])
+    return czFormatter.format(conversion)
+  }, [userNumber, effectiveSelectedOption])
 
   const onChange = (e: DropdownChangeEvent) => {
     const selectedDevise = e.value as DeviseOption
@@ -74,7 +80,7 @@ export default function Convertor({ setLockedDevise }: ConvertorProps) {
           optionLabel='name'
           options={deviseOptions}
           placeholder='Select a Country'
-          value={selectedDeviseOption}
+          value={effectiveSelectedOption}
           onChange={onChange}
         />
       </div>

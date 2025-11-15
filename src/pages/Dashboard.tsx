@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 
 import { useExchangeRateQuery } from 'api/exchangeRate/client'
 import Card, { CardContent, CardHeader } from 'components/common/layout/Card'
@@ -9,9 +9,16 @@ import type { ExchangeRate } from 'models/ExchangeRate'
 
 export default function Dashboard() {
   const { data, isLoading } = useExchangeRateQuery()
-  const [lockedDevise, setLockedDevise] = useState<ExchangeRate[]>(
-    data?.rates.filter(rate => rate.code === 'EUR') ?? []
-  )
+  const [lockedDevise, setLockedDevise] = useState<ExchangeRate[]>([])
+
+  const defaultLockedDevise = useMemo(() => {
+    if (!data?.rates) return []
+    return data.rates.filter(rate => rate.code === 'EUR')
+  }, [data])
+
+  const effectiveLockedDevise = useMemo(() => {
+    return lockedDevise.length > 0 ? lockedDevise : defaultLockedDevise
+  }, [lockedDevise, defaultLockedDevise])
 
   return (
     <div className='mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-4 sm:gap-8 sm:px-6 sm:py-6 lg:gap-10 lg:px-8 lg:py-8'>
@@ -26,7 +33,7 @@ export default function Dashboard() {
           />
           <CardContent className='overflow-x-auto' isLoading={isLoading} skeletonModel={<ExchangeRateSkeleton />}>
             <div className='w-full'>
-              <RatesTable lockedDevise={lockedDevise} />
+              <RatesTable lockedDevise={effectiveLockedDevise} />
             </div>
           </CardContent>
         </Card>

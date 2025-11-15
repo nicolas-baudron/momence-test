@@ -22,13 +22,23 @@ export function toExchangeRate(text: string): ExchangeRateData {
     }
 
     const amount = parseInt(parts[2], 10)
-    const rate = parseFloat(parts[4]) / amount
+    const rateValue = parseFloat(parts[4])
+
+    if (Number.isNaN(amount) || amount <= 0) {
+      throw new Error(`Invalid amount in data line: ${line}`)
+    }
+
+    if (Number.isNaN(rateValue) || rateValue < 0) {
+      throw new Error(`Invalid rate value in data line: ${line}`)
+    }
+
+    const rate = rateValue / amount
 
     return {
       country: parts[0],
       currency: parts[1],
       code: parts[3],
-      rate: parseFloat(rate.toFixed(2))
+      rate: rate
     }
   })
 
