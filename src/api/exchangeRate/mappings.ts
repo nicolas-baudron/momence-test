@@ -21,12 +21,14 @@ export function toExchangeRate(text: string): ExchangeRateData {
       throw new Error(`Invalid data line format: ${line}`)
     }
 
+    const amount = parseInt(parts[2], 10)
+    const rate = parseFloat(parts[4]) / amount
+
     return {
       country: parts[0],
       currency: parts[1],
-      amount: parseInt(parts[2], 10),
       code: parts[3],
-      rate: parseFloat(parts[4])
+      rate: parseFloat(rate.toFixed(2))
     }
   })
 

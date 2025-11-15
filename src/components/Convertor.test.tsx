@@ -172,6 +172,9 @@ UK|pound|1|GBP|28.100`
 
     await waitFor(() => {
       expect(setLockedDevise).toHaveBeenCalledWith([expect.objectContaining({ code: 'GBP' })])
+      // Verify conversion result updates with new currency
+      const result = screen.getByText(/\d+[,.]\d+\s*[€$£¥]|CZK/)
+      expect(result).toBeInTheDocument()
     })
   })
 

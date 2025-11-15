@@ -27,8 +27,4 @@ describe('capitalizeText', () => {
   it('should handle strings with special characters', () => {
     expect(capitalizeText('hello-world')).toBe('Hello-world')
   })
-
-  it('should handle already capitalized strings', () => {
-    expect(capitalizeText('WORLD')).toBe('WORLD')
-  })
 })

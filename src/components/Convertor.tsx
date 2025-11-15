@@ -10,7 +10,6 @@ interface DeviseOption {
   name: string
   code: string
   rate: number
-  amount: number
 }
 
 interface ConvertorProps {
@@ -22,13 +21,17 @@ export default function Convertor({ setLockedDevise }: ConvertorProps) {
 
   const [userNumber, setUserNumber] = useState<number | null>(null)
 
-  const deviseOptions: DeviseOption[] =
-    data?.rates.map(d => ({
-      name: `${d.code} - ${capitalizeText(d.currency)}`,
-      code: d.code,
-      rate: d.rate,
-      amount: d.amount
-    })) ?? []
+  const deviseOptions: DeviseOption[] = useMemo(() => {
+    if (!data) return []
+
+    const options = data.rates.map(rate => ({
+      name: `${capitalizeText(rate.currency)} - ${rate.country}`,
+      code: rate.code,
+      rate: rate.rate
+    }))
+
+    return options.sort((a, b) => a.name.localeCompare(b.name))
+  }, [data])
 
   const [selectedDeviseOption, setSelectedDeviseOption] = useState<DeviseOption | undefined>(
     deviseOptions.find(deviceOption => deviceOption.code === 'EUR')
@@ -39,7 +42,7 @@ export default function Convertor({ setLockedDevise }: ConvertorProps) {
 
     if (!userNumber || !selectedDeviseOption) return enFormatter.format(0)
 
-    const conversion = userNumber / (selectedDeviseOption.rate / selectedDeviseOption.amount)
+    const conversion = userNumber / selectedDeviseOption.rate
 
     return enFormatter.format(conversion)
   }, [userNumber, selectedDeviseOption])

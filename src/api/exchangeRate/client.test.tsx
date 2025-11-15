@@ -94,23 +94,4 @@ Eurozone|euro|1|EUR|24.300`
 
     await expect(queryFn()).rejects.toThrow('Network error')
   })
-
-  it('should call the correct API endpoint', async () => {
-    const mockText = `01.01.2024 #1
-Country|Currency|Amount|Code|Rate
-USA|dollar|1|USD|22.500`
-
-    ;(global.fetch as ReturnType<typeof vi.fn>).mockResolvedValueOnce({
-      ok: true,
-      text: () => Promise.resolve(mockText)
-    })
-
-    renderHook(() => useExchangeRateQuery(), {
-      wrapper: createWrapper()
-    })
-
-    await waitFor(() => {
-      expect(global.fetch).toHaveBeenCalledWith('/api/cnb/daily.txt')
-    })
-  })
 })

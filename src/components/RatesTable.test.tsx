@@ -93,28 +93,24 @@ const mockRates: ExchangeRate[] = [
   {
     country: 'USA',
     currency: 'dollar',
-    amount: 1,
     code: 'USD',
     rate: 22.5
   },
   {
     country: 'Eurozone',
     currency: 'euro',
-    amount: 1,
     code: 'EUR',
     rate: 24.3
   },
   {
     country: 'UK',
     currency: 'pound',
-    amount: 1,
     code: 'GBP',
     rate: 28.1
   },
   {
     country: 'Japan',
     currency: 'yen',
-    amount: 100,
     code: 'JPY',
     rate: 15.2
   }

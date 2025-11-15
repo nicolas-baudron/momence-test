@@ -65,7 +65,6 @@ export default function RatesTable({ lockedDevise }: RatesTableProps) {
       >
         <Column field='country' header='Country' sortable style={{ minWidth: '120px' }} />
         <Column field='currency' header='Currency' sortable style={{ minWidth: '150px' }} />
-        <Column field='amount' header='Amount' sortable style={{ minWidth: '100px' }} />
         <Column field='code' header='Code' sortable style={{ minWidth: '80px' }} />
         <Column field='rate' header='Rate (CZK)' sortable style={{ minWidth: '120px' }} />
       </DataTable>
