@@ -68,30 +68,30 @@ Eurozone|euro|1|EUR|24.300`
       statusText: 'Internal Server Error'
     })
 
-    // Test the query function directly since useSuspenseQuery requires error boundaries
-    const queryFn = async () => {
-      const response = await fetch('/api/cnb/daily.txt')
-      if (!response.ok) {
-        throw new Error(`Failed to fetch exchange rates: ${response.status} ${response.statusText}`)
-      }
-      return response.text()
-    }
+    const { result } = renderHook(() => useExchangeRateQuery(), {
+      wrapper: createWrapper()
+    })
 
-    await expect(queryFn()).rejects.toThrow('Failed to fetch exchange rates: 500 Internal Server Error')
+    await waitFor(() => {
+      expect(result.current.isError).toBe(true)
+    })
+
+    expect(result.current.error).toBeDefined()
+    expect(result.current.error?.message).toContain('Failed to fetch exchange rates: 500 Internal Server Error')
   })
 
   it('should handle network errors', async () => {
     ;(global.fetch as ReturnType<typeof vi.fn>).mockRejectedValueOnce(new Error('Network error'))
 
-    // Test the query function directly since useSuspenseQuery requires error boundaries
-    const queryFn = async () => {
-      const response = await fetch('/api/cnb/daily.txt')
-      if (!response.ok) {
-        throw new Error(`Failed to fetch exchange rates: ${response.status} ${response.statusText}`)
-      }
-      return response.text()
-    }
+    const { result } = renderHook(() => useExchangeRateQuery(), {
+      wrapper: createWrapper()
+    })
 
-    await expect(queryFn()).rejects.toThrow('Network error')
+    await waitFor(() => {
+      expect(result.current.isError).toBe(true)
+    })
+
+    expect(result.current.error).toBeDefined()
+    expect(result.current.error?.message).toBe('Network error')
   })
 })

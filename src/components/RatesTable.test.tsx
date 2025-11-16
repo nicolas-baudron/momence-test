@@ -258,4 +258,30 @@ Japan|yen|100|JPY|15.200`
       expect(screen.getByTestId('row-USD')).toBeInTheDocument()
     })
   })
+
+  it('should handle empty rates data', () => {
+    const mockText = `01.01.2024 #1
+Country|Currency|Amount|Code|Rate`
+    queryClient.setQueryData(['exchange-rate'], mockText)
+
+    render(<RatesTable lockedDevise={[]} />, {
+      wrapper: createWrapper()
+    })
+
+    expect(screen.getByTestId('data-table')).toBeInTheDocument()
+    expect(screen.queryByTestId('row-USD')).not.toBeInTheDocument()
+  })
+
+  it('should handle undefined data', () => {
+    // Clear query data to simulate undefined
+    queryClient.removeQueries({ queryKey: ['exchange-rate'] })
+
+    render(<RatesTable lockedDevise={[]} />, {
+      wrapper: createWrapper()
+    })
+
+    expect(screen.getByTestId('data-table')).toBeInTheDocument()
+    // Should render table but with no rows
+    expect(screen.queryByTestId('row-USD')).not.toBeInTheDocument()
+  })
 })

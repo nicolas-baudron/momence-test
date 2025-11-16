@@ -97,4 +97,36 @@ Brazil|real|1|BRL|4.567`
     expect(result.rates[0].code).toBe('AUD')
     expect(result.rates[1].code).toBe('BRL')
   })
+
+  it('should throw error for invalid amount (NaN)', () => {
+    const text = `01.01.2024 #1
+Country|Currency|Amount|Code|Rate
+Australia|dollar|invalid|AUD|15.234`
+
+    expect(() => toExchangeRate(text)).toThrow('Invalid amount in data line')
+  })
+
+  it('should throw error for invalid amount (zero or negative)', () => {
+    const text = `01.01.2024 #1
+Country|Currency|Amount|Code|Rate
+Australia|dollar|0|AUD|15.234`
+
+    expect(() => toExchangeRate(text)).toThrow('Invalid amount in data line')
+  })
+
+  it('should throw error for invalid rateValue (NaN)', () => {
+    const text = `01.01.2024 #1
+Country|Currency|Amount|Code|Rate
+Australia|dollar|1|AUD|invalid`
+
+    expect(() => toExchangeRate(text)).toThrow('Invalid rate value in data line')
+  })
+
+  it('should throw error for invalid rateValue (negative)', () => {
+    const text = `01.01.2024 #1
+Country|Currency|Amount|Code|Rate
+Australia|dollar|1|AUD|-15.234`
+
+    expect(() => toExchangeRate(text)).toThrow('Invalid rate value in data line')
+  })
 })

@@ -30,7 +30,7 @@ export default function TopBarMenu() {
         className='w-full px-8 py-4'
         end={<End />}
         model={items}
-        pt={{ menu: { className: 'flex-1 justify-center' }, button: { className: 'pl-4' } }}
+        pt={{ menu: { className: 'flex-1 justify-center gap-2' }, button: { className: 'ml-4' } }}
         start={<Start />}
       />
     </div>
@@ -39,7 +39,9 @@ export default function TopBarMenu() {
 function MenuItemTemplate(item: MenuItem) {
   return (
     <NavLink
-      className={({ isActive }) => classNames('p-menuitem-link cursor-pointer', { 'is-active cursor-none': isActive })}
+      className={({ isActive }) =>
+        classNames('p-menuitem-link cursor-pointer rounded-md', { 'is-active cursor-none': isActive })
+      }
       to={item.target ?? ROUTES.root}
     >
       <span className={`p-menuitem-icon ${item.icon}`} />

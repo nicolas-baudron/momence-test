@@ -38,10 +38,10 @@ export function ExchangeRateSkeleton() {
   )
 }
 
-export function ChipSkeleton() {
+export function RateSkeleton() {
   return (
-    <div className='p-chip'>
-      <Skeleton className='p-chip-text' width='8rem' />
-    </div>
+    <span>
+      <Skeleton className='' height='2rem' width='9rem' />
+    </span>
   )
 }

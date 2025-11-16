@@ -136,7 +136,7 @@ UK|pound|1|GBP|28.100`
     const input = screen.getByTestId('amount-input')
     await user.type(input, '243')
 
-    // 243 CZK / (24.3 / 1) = 10 EUR
+    // 243 CZK / 24.3 = 10 EUR
     const result = await screen.findByText(/10/)
     expect(result).toBeInTheDocument()
   })
@@ -174,6 +174,52 @@ UK|pound|1|GBP|28.100`
       expect(setLockedDevise).toHaveBeenCalledWith([expect.objectContaining({ code: 'GBP' })])
       // Verify conversion result updates with new currency
       const result = screen.getByText(/\d+[,.]\d+\s*[€$£¥]|CZK/)
+      expect(result).toBeInTheDocument()
+    })
+  })
+
+  it('should handle loading state', () => {
+    // Clear query data to simulate loading
+    queryClient.removeQueries({ queryKey: ['exchange-rate'] })
+
+    render(<Convertor setLockedDevise={setLockedDevise} />, {
+      wrapper: TestWrapper
+    })
+
+    expect(screen.getByTestId('amount-input')).toBeInTheDocument()
+    expect(screen.getByTestId('currency-dropdown')).toBeInTheDocument()
+    // Dropdown should be disabled during loading
+    expect(screen.getByTestId('currency-dropdown')).toBeDisabled()
+  })
+
+  it('should handle case when EUR is not available', () => {
+    // Pre-populate with data that doesn't include EUR
+    const mockText = `01.01.2024 #1
+Country|Currency|Amount|Code|Rate
+USA|dollar|1|USD|22.500
+UK|pound|1|GBP|28.100`
+    queryClient.setQueryData(['exchange-rate'], mockText)
+
+    render(<Convertor setLockedDevise={setLockedDevise} />, {
+      wrapper: TestWrapper
+    })
+
+    // Should default to first available option (alphabetically sorted: GBP or USD)
+    const dropdown = screen.getByTestId('currency-dropdown')
+    expect(dropdown).toBeInTheDocument()
+  })
+
+  it('should handle input being cleared', async () => {
+    const user = userEvent.setup()
+    renderComponent()
+
+    const input = screen.getByTestId('amount-input')
+    await user.type(input, '100')
+    await user.clear(input)
+
+    await waitFor(() => {
+      // After clearing, should display 0
+      const result = screen.getByText(/0/)
       expect(result).toBeInTheDocument()
     })
   })

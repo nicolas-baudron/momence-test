@@ -9,7 +9,7 @@ const queryClient = new QueryClient()
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider defaultTheme='dark' storageKey='vite-ui-theme'>
+      <ThemeProvider defaultTheme='system' storageKey='momence-ui-theme'>
         <RouterProvider router={createBrowserRouter(AppRoutes)} />
       </ThemeProvider>
     </QueryClientProvider>

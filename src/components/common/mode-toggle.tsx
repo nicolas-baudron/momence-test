@@ -1,11 +1,8 @@
-import type { ReactNode } from 'react'
-
 import { type Theme, useTheme } from 'components/ThemeProvider'
 import { Dropdown } from 'primereact/dropdown'
 
 interface ThemeItem {
   mode: Theme
-  icon: ReactNode
 }
 
 export function ModeToggle() {
@@ -13,22 +10,13 @@ export function ModeToggle() {
 
   const themeItem: ThemeItem[] = [
     {
-      mode: 'light',
-      icon: (
-        <i className='pi pi-sun h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90' />
-      )
+      mode: 'light'
     },
     {
-      mode: 'dark',
-      icon: (
-        <i className='pi pi-moon absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0' />
-      )
+      mode: 'dark'
     },
     {
-      mode: 'system',
-      icon: (
-        <i className='pi pi-moon absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0' />
-      )
+      mode: 'system'
     }
   ]
 

@@ -7,8 +7,8 @@ export type Theme = 'dark' | 'light' | 'system'
 
 interface ThemeProviderProps {
   children: ReactNode
-  defaultTheme?: Theme
-  storageKey?: string
+  defaultTheme: Theme
+  storageKey: string
 }
 
 interface ThemeProviderState {
@@ -45,7 +45,7 @@ const applyThemeToDom = (effective: 'light' | 'dark') => {
   if (link) link.href = effective === 'dark' ? darkThemeUrl : lightThemeUrl
 }
 
-export function ThemeProvider({ children, defaultTheme = 'system', storageKey = 'vite-ui-theme' }: ThemeProviderProps) {
+export function ThemeProvider({ children, defaultTheme, storageKey }: ThemeProviderProps) {
   const [theme, setTheme] = useState<Theme>(() => {
     try {
       if (typeof window === 'undefined') return defaultTheme

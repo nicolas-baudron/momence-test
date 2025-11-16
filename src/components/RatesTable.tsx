@@ -59,7 +59,6 @@ export default function RatesTable({ lockedDevise }: RatesTableProps) {
         removableSort
         rows={8}
         scrollable
-        scrollHeight='400px'
         tableStyle={{ minWidth: '600px', width: '100%' }}
         value={data?.rates}
       >
