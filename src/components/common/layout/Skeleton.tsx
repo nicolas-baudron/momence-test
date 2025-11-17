@@ -37,11 +37,3 @@ export function ExchangeRateSkeleton() {
     </div>
   )
 }
-
-export function RateSkeleton() {
-  return (
-    <span>
-      <Skeleton className='' height='2rem' width='9rem' />
-    </span>
-  )
-}

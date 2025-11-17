@@ -1,4 +1,5 @@
 import Card, { CardContent, CardHeader } from 'components/common/layout/Card'
+import { PageContent } from 'components/Page'
 
 interface Feature {
   icon: string
@@ -8,37 +9,37 @@ interface Feature {
 
 const features: Feature[] = [
   {
-    icon: '📊',
+    icon: 'pi-chart-bar',
     title: 'Exchange Rates Dashboard',
     description:
       'View real-time exchange rates from the Czech National Bank. Browse all available currencies in an organized table format with the ability to lock specific currencies for focused viewing.'
   },
   {
-    icon: '💱',
+    icon: 'pi-money-bill',
     title: 'Currency Converter',
     description:
       'Convert Czech Koruna (CZK) to any supported currency with live exchange rates. Simply enter an amount and select your target currency for instant conversion calculations.'
   },
   {
-    icon: '🌓',
+    icon: 'pi-sun',
     title: 'Dark/Light Mode',
     description:
       'Toggle between dark and light themes to suit your preference. Your theme choice is automatically saved and persists across sessions for a personalized experience.'
   },
   {
-    icon: '📱',
+    icon: 'pi-mobile',
     title: 'Responsive Design',
     description:
       'Fully optimized for desktop, tablet, and mobile devices. Enjoy a seamless experience regardless of your screen size with adaptive layouts and touch-friendly interfaces.'
   },
   {
-    icon: '⚡',
+    icon: 'pi-bolt',
     title: 'Fast & Modern',
     description:
       'Built with Vite for lightning-fast development and builds. Experience instant hot module replacement during development and optimized production builds.'
   },
   {
-    icon: '🔄',
+    icon: 'pi-sync',
     title: 'Real-time Data',
     description:
       'Fetches the latest exchange rates using React Query with intelligent caching. Stay up-to-date with the most current exchange rate information from CNB.'
@@ -47,18 +48,10 @@ const features: Feature[] = [
 
 export default function Features() {
   return (
-    <div className='mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-4 sm:gap-8 sm:px-6 sm:py-6 lg:gap-10 lg:px-8 lg:py-8'>
-      {/* Hero Section */}
-      <div className='flex flex-col gap-4 sm:gap-6'>
-        <h1 className='text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl'>
-          Currency Exchange Rate Application
-        </h1>
-        <p className='text-lg text-gray-600 dark:text-gray-300 sm:text-xl lg:text-2xl'>
-          A modern, responsive currency exchange rate application that displays Czech National Bank (CNB) exchange rates
-          and provides a powerful currency converter for converting Czech Koruna (CZK) to other currencies.
-        </p>
-      </div>
-
+    <PageContent
+      description='A modern, responsive currency exchange rate application that displays Czech National Bank (CNB) exchange rates and provides a powerful currency converter for converting Czech Koruna (CZK) to other currencies.'
+      title='Currency Exchange Rate Application'
+    >
       {/* App Description */}
       <Card>
         <CardHeader headline='About the Application' />
@@ -84,7 +77,7 @@ export default function Features() {
         <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3'>
           {features.map((feature, index) => (
             <Card className='flex flex-col' key={index}>
-              <div className='mb-3 text-4xl sm:mb-4 sm:text-5xl'>{feature.icon}</div>
+              <i className={`mb-3 text-4xl sm:mb-4 sm:text-5xl pi ${feature.icon}`} />
               <h3 className='mb-2 text-xl font-semibold sm:text-2xl'>{feature.title}</h3>
               <p className='flex-1 text-sm leading-relaxed text-gray-600 dark:text-gray-300 sm:text-base'>
                 {feature.description}
@@ -119,6 +112,6 @@ export default function Features() {
           </div>
         </CardContent>
       </Card>
-    </div>
+    </PageContent>
   )
 }
