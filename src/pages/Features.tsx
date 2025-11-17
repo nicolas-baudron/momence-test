@@ -12,13 +12,13 @@ const features: Feature[] = [
     icon: 'pi-chart-bar',
     title: 'Exchange Rates Dashboard',
     description:
-      'View real-time exchange rates from the Czech National Bank. Browse all available currencies in an organized table format with the ability to lock specific currencies for focused viewing.'
+      'View the latest daily exchange rates from the Czech National Bank. Browse all available currencies in an organized table format with the ability to lock specific currencies for focused viewing.'
   },
   {
     icon: 'pi-money-bill',
     title: 'Currency Converter',
     description:
-      'Convert Czech Koruna (CZK) to any supported currency with live exchange rates. Simply enter an amount and select your target currency for instant conversion calculations.'
+      'Convert Czech Koruna (CZK) to any supported currency using the freshest available CNB rates. Simply enter an amount and select your target currency for instant conversion calculations.'
   },
   {
     icon: 'pi-sun',
@@ -40,9 +40,9 @@ const features: Feature[] = [
   },
   {
     icon: 'pi-sync',
-    title: 'Real-time Data',
+    title: 'Daily CNB Data',
     description:
-      'Fetches the latest exchange rates using React Query with intelligent caching. Stay up-to-date with the most current exchange rate information from CNB.'
+      'Fetches the latest published CNB rates using React Query with intelligent caching. Stay up-to-date with each day’s official exchange-rate release.'
   }
 ]
 
@@ -64,8 +64,8 @@ export default function Features() {
             </p>
             <p className='text-base leading-relaxed sm:text-lg'>
               Whether you&apos;re a traveler planning your next trip, a business professional tracking exchange rates,
-              or simply curious about currency conversions, this application makes it easy to access real-time exchange
-              rate data and perform accurate currency conversions.
+              or simply curious about currency conversions, this application makes it easy to access the Czech National
+              Bank&apos;s daily exchange-rate publication and perform accurate currency conversions.
             </p>
           </div>
         </CardContent>

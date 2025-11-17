@@ -4,13 +4,13 @@ A modern, responsive currency exchange rate application built with React, TypeSc
 
 ## Features
 
-- 📊 **Exchange Rates Dashboard** - View real-time exchange rates from the Czech National Bank
+- 📊 **Exchange Rates Dashboard** - View the latest daily exchange rates from the Czech National Bank
 - 💱 **Currency Converter** - Convert CZK to any supported currency with live exchange rates
 - 🔒 **Currency Locking** - Lock specific currencies in the rates table for focused viewing
 - 🌓 **Dark/Light Mode** - Toggle between dark and light themes with persistent preference
 - 📱 **Responsive Design** - Optimized for desktop, tablet, and mobile devices
 - ⚡ **Fast & Modern** - Built with Vite for lightning-fast development and builds
-- 🔄 **Real-time Data** - Fetches latest exchange rates using TanStack Query with automatic caching
+- 🔄 **Daily CNB Data** - Fetches the latest published CNB rates using TanStack Query with automatic caching
 - 🧪 **Comprehensive Testing** - Unit and integration tests with Vitest and Testing Library
 
 ## Tech Stack
@@ -123,7 +123,7 @@ src/
 
 ## API Integration
 
-The application fetches exchange rate data from the Czech National Bank (CNB) API. The API endpoint is configured via a Vite proxy at `/api/cnb/daily.txt` which forwards requests to the CNB server. The API provides daily exchange rates in a text format that is parsed and transformed into structured data.
+The application fetches exchange rate data from the Czech National Bank (CNB) API. The API endpoint is configured via a Vite proxy at `/api/cnb/daily.txt` which forwards requests to the CNB server. The API provides daily exchange rates (published once per business day) in a text format that is parsed and transformed into structured data.
 
 ### API Proxy Configuration
 
